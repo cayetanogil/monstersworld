@@ -4,13 +4,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import { ConvexClientProvider } from "../app/providers/ConvexClientProvider";
 
-import {
-  ClerkProvider,
-  SignInButton,
-  SignedIn,
-  SignedOut,
-  UserButton,
-} from "@clerk/nextjs";
+import { ClerkProvider, SignInButton, Show, UserButton } from "@clerk/nextjs";
 
 export const metadata: Metadata = {
   title: "MonstersWorld",
@@ -29,12 +23,12 @@ export default function RootLayout({
           <header className="flex h-16 flex-row items-center justify-between px-8">
             <div className="font-mono text-3xl">MonstersWorld</div>
             <nav className="flex flex-row gap-6">
-              <SignedOut>
+              <Show when="signed-out">
                 <SignInButton />
-              </SignedOut>
-              <SignedIn>
+              </Show>
+              <Show when="signed-in">
                 <UserButton />
-              </SignedIn>
+              </Show>
             </nav>
           </header>
           <main className="flex w-full flex-col justify-between gap-8 py-20">
